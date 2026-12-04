@@ -1,0 +1,46 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>مخزون دركل | DRKL</title><link rel="icon" type="image/png" href="assets/app-icon.png"><link rel="stylesheet" href="css/style.css"></head><body>
+<div id="splash" aria-label="جاري تشغيل مخزون دركل">
+  <div class="splash-orbit orbit-a"></div><div class="splash-orbit orbit-b"></div>
+  <div class="machine-wrap">
+    <div class="machine-glow"></div>
+    <div class="machine">
+      <div class="machine-top"><span class="machine-mark">D</span><span class="machine-led"></span></div>
+      <div class="machine-display"><span>DRKL</span><i></i></div>
+      <div class="machine-controls"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
+      <div class="machine-base"></div>
+    </div>
+    <span class="gear gear-one">⚙</span><span class="gear gear-two">⚙</span>
+    <span class="rgb-streak streak-one"></span><span class="rgb-streak streak-two"></span>
+  </div>
+  <div class="splash-brand" dir="rtl"><div id="splashTyping" class="typing-text"></div><div class="splash-subtitle">نظام إدارة المخزون والصيانة والحسابات</div></div>
+  <div class="splash-progress"><i></i></div>
+  <div class="splash-foot">DRKL INVENTORY SYSTEM</div>
+</div>
+<section id="license" class="login hidden" dir="rtl">
+  <div class="loginbox">
+    <div class="login-emblem"><img src="assets/app-icon.png" alt="أيقونة مخزون دركل"><i></i></div>
+    <small class="login-kicker">ترخيص مخزون دركل</small>
+    <h1>تفعيل البرنامج</h1><p>أدخل رمز الترخيص الصالح للمتابعة.</p>
+    <form id="licenseForm" onsubmit="event.preventDefault();activateLicense()">
+      <label for="licenseCode">رمز الترخيص</label>
+      <textarea id="licenseCode" rows="4" placeholder="الصق رمز الترخيص هنا" autocomplete="off" spellcheck="false" required></textarea>
+      <button type="submit">التحقق والتفعيل</button>
+    </form>
+    <div id="licenseMessage" class="license-message" role="status" aria-live="polite"></div>
+  </div>
+</section>
+<section id="login" class="login hidden" dir="rtl">
+  <div class="loginbox">
+    <div class="login-emblem"><img src="assets/app-icon.png" alt="أيقونة مخزون دركل"><i></i></div>
+    <small class="login-kicker">DRKL INVENTORY & ACCOUNTING</small>
+    <h1>مرحباً بك</h1><p>سجّل الدخول للمتابعة إلى مركز دركل</p>
+    <form id="loginForm" onsubmit="event.preventDefault();login()">
+      <label for="password">كلمة المرور</label>
+      <input id="password" type="password" placeholder="أدخل كلمة المرور" autocomplete="current-password" required>
+      <button type="submit">دخول إلى النظام <span>←</span></button>
+    </form>
+    <div class="login-hint">كلمة المرور الافتراضية: <b>1234</b></div>
+  </div>
+</section>
+<div id="app" class="hidden"><header class="topbar"><div class="brand"><div class="logo small"><img src="assets/app-icon.png" alt=""></div><div><b>مخزون دركل</b><small>DRKL INVENTORY</small></div></div><div class="topright"><input id="search" placeholder="بحث شامل..." onkeydown="if(event.key==='Enter')searchAll(this.value)"><button class="soft" onclick="backup()">⬇ نسخة احتياطية</button><button class="soft" onclick="logout()">⏻ خروج</button></div></header><div class="shell"><aside class="sidebar"><div class="navcaption">القائمة الرئيسية</div><nav id="nav"></nav></aside><main id="main"></main></div></div>
+<div id="modal" class="modal hidden"><div class="modalbox"><button class="x" onclick="closeModal()">×</button><div id="modalbody"></div></div></div><div id="toast"></div><input id="restorefile" type="file" accept="application/json" hidden onchange="restore(event)"><script src="js/app.js"></script></body></html>
